@@ -61,6 +61,12 @@ python3 -m unittest -v
 
 Команда запуска общая для всех файлов. Нужен Python 3.9 или новее, как и для самой библиотеки.
 
+## CI-пайплайн
+
+Файл [`.github/workflows/main.yml`](.github/workflows/main.yml) задает workflow GitHub Actions `Unit tests`. После каждого push в ветку или тег он запускает существующие тесты на двух runner'ах: `ubuntu-latest` и `windows-latest`.
+
+Оба задания используют Python 3.12 и команду `python -m unittest -v` из корня репозитория. `PYTHONUTF8=1` обеспечивает вывод русских описаний тестов в UTF-8. Установка пакетов не требуется. Если один runner завершится с ошибкой, второй продолжит работу благодаря `fail-fast: false`.
+
 ## Документация
 
 - [Общее описание решения](docs/overview.md)
